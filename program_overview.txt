@@ -1,0 +1,17 @@
+Warehouse Barcode / OCR Reader
+Senior Design – Inventory Drone
+
+This program takes a warehouse photo and returns the IDs on it. It is the vision piece of a drone that will photograph shelf tags and pallet labels, then match those IDs in a database.
+
+Run:
+    python barcode_reader.py path/to/photo.jpg
+    python barcode_reader.py photo.jpg --json
+    python barcode_reader.py photo.jpg --annotate output/marked.jpg
+
+It first looks for real barcodes (Code 128, Code 39, QR, and similar). If the bars are too small or blurry, it reads the printed text with OCR. It then prints each ID and can save a photo with boxes around the finds.
+
+Two label styles were tested. Pallet stickers decode as barcodes, for example 15-250220 (Code 128). Shelf stickers on a rack upright use location codes such as F2-B05-3R, meaning Floor 2, Bay B05, Level 3, Right. In distant photos those bars are too small, so the printed text is used. Both return the same ID.
+
+It is not locked to the sample photos. Similar pictures with different codes can be dropped in. A typical image takes a few seconds.
+
+This is a scanning demo only. It does not fly the drone or query the database yet.
